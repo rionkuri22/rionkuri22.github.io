@@ -198,6 +198,81 @@
             text-align: center;
         }
 
+        /* --- INTERACTIVE CARD ACCENT STYLES --- */
+        .card.interactive-card {
+            position: relative;
+        }
+
+        .card-accent-line {
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            height: 33px;
+            border-radius: 32px 32px 0 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-accent-line::before {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            right: 1px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-purple), var(--accent-blue), var(--accent-red));
+            background-size: 200% 100%;
+            animation: accentGradientMove 4s linear infinite;
+        }
+
+        .card.interactive-card:hover {
+            box-shadow: 0 20px 40px rgba(94, 92, 230, 0.15), 0 0 24px rgba(0, 122, 255, 0.15);
+        }
+
+        .card.interactive-card .interactive-badge {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-purple), var(--accent-blue));
+            background-size: 200% 200%;
+            animation: accentGradientMove 5s ease infinite;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 5;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card.interactive-card:hover .interactive-badge {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        @keyframes accentGradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
         .card-header {
             display: flex;
             justify-content: space-between;
@@ -354,6 +429,214 @@
             opacity: 0.6;
         }
 
+        /* --- MODAL STYLES --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+
+        body.dark-mode .modal-overlay {
+            background: rgba(0, 0, 0, 0.75);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            width: 100%;
+            max-width: 860px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+            transform: scale(0.94) translateY(12px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-sizing: border-box;
+            color: var(--text-main);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 28px;
+            right: 28px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--image-container-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-red);
+            color: #FFFFFF;
+            border-color: var(--accent-red);
+            transform: scale(1.08);
+        }
+
+        .modal-summary-box {
+            background: var(--image-container-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 24px;
+            margin: 20px 0 32px 0;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-main);
+        }
+
+        .modal-section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 32px 0 16px 0;
+            letter-spacing: -0.3px;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .tag-category {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .tag-category-label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-sub);
+            width: 100%;
+        }
+
+        .tag-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-pill {
+            background: var(--image-container-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease;
+        }
+
+        .tag-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 32px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .features-list li {
+            position: relative;
+            padding-left: 28px;
+            font-size: 15px;
+            line-height: 1.55;
+            color: var(--text-main);
+        }
+
+        .features-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-blue);
+            font-size: 16px;
+        }
+
+        .prototype-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .prototype-card {
+            background: var(--image-container-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .prototype-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .prototype-img {
+            width: 100%;
+            height: 340px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: transparent;
+        }
+
+        .prototype-caption {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-sub);
+            margin-top: 12px;
+            line-height: 1.3;
+        }
+
         @media (max-width: 768px) {
             .logo {
                 position: relative;
@@ -368,6 +651,29 @@
 
             .footer-container {
                 grid-column: span 1;
+            }
+
+            .modal-card {
+                padding: 28px 20px;
+                border-radius: 24px;
+            }
+
+            .prototype-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .prototype-img {
+                height: 240px;
+            }
+
+            .tag-category {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .tag-category-label {
+                min-width: 100%;
+                margin-bottom: 2px;
             }
         }
     </style>
@@ -458,7 +764,8 @@
             </div>
         </div>
 
-        <div class="card" data-category="shipped">
+        <div class="card interactive-card" data-category="shipped" data-project="whichme" id="whichme-card">
+            <div class="card-accent-line"></div>
             <div class="card-header">
                 <div>
                     <span class="status-label shipped">Shipped</span>
@@ -473,6 +780,7 @@
             </div>
             <div class="card-image-container">
                 <img src="whichme.png" alt="WhichMe Interface" class="project-img">
+                <span class="interactive-badge">✦ Interactive</span>
             </div>
         </div>
 
@@ -548,7 +856,8 @@
             </div>
         </div>
 
-        <div class="card" data-category="speed">
+        <div class="card interactive-card" data-category="speed" data-project="museo" id="museo-card">
+            <div class="card-accent-line"></div>
             <div class="card-header">
                 <div>
                     <span class="status-label speed">Speed Build</span>
@@ -563,6 +872,7 @@
             </div>
             <div class="card-image-container">
                 <img src="museo.png" alt="Museo Interface" class="project-img">
+                <span class="interactive-badge">✦ Interactive</span>
             </div>
         </div>
 
@@ -580,6 +890,160 @@
             <div style="font-size: 13px; color: var(--text-sub);">Coded with the help of Gemini 3</div>
         </div>
 
+    </div>
+
+    <!-- WHICHME DETAIL MODAL -->
+    <div class="modal-overlay" id="whichme-modal" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+
+            <div>
+                <span class="status-label shipped">Shipped</span>
+                <h2 style="font-size: 36px; margin: 8px 0 4px 0; font-weight: 800; letter-spacing: -0.5px;">WhichMe</h2>
+                <div class="project-date" style="font-size: 15px; margin-bottom: 20px;">Feb 2026</div>
+            </div>
+
+            <div class="modal-summary-box">
+                WhichMe was created to modernize digital networking by dynamically serving context-specific profiles via
+                NFC and QR codes. Rather than sending contacts to a static link tree, WhichMe allows users to share the
+                exact channel (LinkedIn, WhatsApp, Instagram, or iMessage) tailored to the situation, complete with
+                pre-filled meeting context.
+            </div>
+
+            <h3 class="modal-section-title">Tech Stack & Tools</h3>
+            <div class="tag-group">
+                <div class="tag-category">
+                    <span class="tag-category-label">Frontend & UI</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Next.js</span>
+                        <span class="tag-pill">React</span>
+                        <span class="tag-pill">TypeScript</span>
+                        <span class="tag-pill">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="tag-category">
+                    <span class="tag-category-label">Backend & Protocols</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">REST APIs</span>
+                        <span class="tag-pill">Web NFC API</span>
+                        <span class="tag-pill">Deep Linking</span>
+                    </div>
+                </div>
+                <div class="tag-category">
+                    <span class="tag-category-label">Infrastructure</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Vercel</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="modal-section-title">Key Features</h3>
+            <ul class="features-list">
+                <li><strong>Native App Deep Linking:</strong> Uses native URL schemes/deep linking to bypass mobile web
+                    browsers and open profiles/chats directly inside native apps—meaning no extra logins or link
+                    clicking for the recipient.</li>
+                <li><strong>Real-Time Live QR Rebuilding:</strong> The QR code dynamically rebuilds itself live in
+                    real-time as context is typed, eliminating the need to manually regenerate.</li>
+                <li><strong>Smart Location & Context Pre-Filling:</strong> Input meeting details (e.g. "Where did we
+                    meet?") to automatically embed pre-written greeting messages upon scanning.</li>
+                <li><strong>Universal NFC & QR Accessibility:</strong> Designed primarily for tap-and-go physical NFC
+                    cards, but features an integrated dynamic QR code UI to ensure 100% accessibility even on phones
+                    that do not support NFC reading.</li>
+            </ul>
+
+            <h3 class="modal-section-title">Prototype Visuals</h3>
+            <div class="prototype-grid">
+                <div class="prototype-card">
+                    <img src="assets/whichme/nfc-qr-select.png" alt="Platform Selection & QR Generator"
+                        class="prototype-img">
+                    <div class="prototype-caption">Platform Selection & QR Generator</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/whichme/context-input.png" alt="Live Context Pre-Fill" class="prototype-img">
+                    <div class="prototype-caption">Real-Time Context Input ("Where did we meet?")</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/whichme/whatsapp-draft.png" alt="Auto-Drafted Message" class="prototype-img">
+                    <div class="prototype-caption">Auto-Drafted Greeting in WhatsApp</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/whichme/linkedin-profile.png" alt="Native App Deep Link" class="prototype-img">
+                    <div class="prototype-caption">Native App Deep Linking Redirect</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MUSEO DETAIL MODAL -->
+    <div class="modal-overlay" id="museo-modal" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <button class="modal-close" id="museo-close-btn" aria-label="Close modal">&times;</button>
+
+            <div>
+                <span class="status-label speed">Speed Build</span>
+                <h2 style="font-size: 36px; margin: 8px 0 4px 0; font-weight: 800; letter-spacing: -0.5px;">Museo</h2>
+                <div class="project-date" style="font-size: 15px; margin-bottom: 20px;">April 2026</div>
+            </div>
+
+            <div class="modal-summary-box">
+                Museo was created as a personal digital museum to collect, curate, and archive content saved across social platforms. Instead of leaving favorite media scattered across different apps, Museo aggregates videos, music, and posts into unified personal boards.
+            </div>
+
+            <h3 class="modal-section-title">Tech Stack & Tools</h3>
+            <div class="tag-group">
+                <div class="tag-category">
+                    <span class="tag-category-label">Frontend & UI</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">React</span>
+                        <span class="tag-pill">JavaScript (ES6+)</span>
+                        <span class="tag-pill">Tailwind CSS</span>
+                    </div>
+                </div>
+                <div class="tag-category">
+                    <span class="tag-category-label">Backend & Data</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Node.js</span>
+                        <span class="tag-pill">SQLite</span>
+                        <span class="tag-pill">REST APIs</span>
+                        <span class="tag-pill">oEmbed Integrations</span>
+                    </div>
+                </div>
+                <div class="tag-category">
+                    <span class="tag-category-label">Infrastructure</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Vercel</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="modal-section-title">Key Features</h3>
+            <ul class="features-list">
+                <li><strong>Universal Media Aggregation:</strong> One-click saving for links from TikTok, Spotify, Instagram, YouTube, X (Twitter), and Pinterest into unified boards.</li>
+                <li><strong>Rich Embedded Media Players:</strong> Native player embeds allowing direct playback of music tracks, video streams, and social feeds within the app.</li>
+                <li><strong>Custom Boards & Curation:</strong> Organize saved content into topic-based collections with drag-and-drop reordering.</li>
+                <li><strong>Usage Analytics & Board Sharing:</strong> View total items saved per platform and easily share curated boards via iOS share sheet or direct links.</li>
+            </ul>
+
+            <h3 class="modal-section-title">Prototype Visuals</h3>
+            <div class="prototype-grid">
+                <div class="prototype-card">
+                    <img src="assets/museo/add-content.png" alt="One-Click Link Saving" class="prototype-img">
+                    <div class="prototype-caption">One-Click Link Saving</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/museo/media-embeds.png" alt="Embedded Media Players" class="prototype-img">
+                    <div class="prototype-caption">Embedded Media Players (Spotify, TikTok)</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/museo/reorder-ui.png" alt="Drag-and-Drop Content Reordering" class="prototype-img">
+                    <div class="prototype-caption">Drag-and-Drop Content Reordering</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/museo/boards-share.png" alt="Board Analytics & iOS Share Sheet" class="prototype-img">
+                    <div class="prototype-caption">Board Analytics & iOS Share Sheet</div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -627,6 +1091,53 @@
                 });
             });
         });
+
+        // --- Modal Logic ---
+        function setupModal(cardId, modalId, closeBtnId) {
+            const card = document.getElementById(cardId);
+            const modal = document.getElementById(modalId);
+            const closeBtn = document.getElementById(closeBtnId);
+
+            if (!card || !modal) return;
+
+            function openModal() {
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            card.addEventListener('click', (e) => {
+                if (e.target.closest('.arrow-link')) {
+                    return;
+                }
+                openModal();
+            });
+
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeModal);
+            }
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        setupModal('whichme-card', 'whichme-modal', 'modal-close-btn');
+        setupModal('museo-card', 'museo-modal', 'museo-close-btn');
     </script>
 </body>
 
