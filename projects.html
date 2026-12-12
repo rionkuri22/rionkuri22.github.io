@@ -603,6 +603,16 @@
             margin-top: 16px;
         }
 
+        .prototype-grid.landscape-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .prototype-grid.landscape-grid .prototype-img {
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+
         .prototype-card {
             background: var(--image-container-bg);
             border: 1px solid var(--card-border);
@@ -662,8 +672,16 @@
                 grid-template-columns: repeat(2, 1fr);
             }
 
+            .prototype-grid.landscape-grid {
+                grid-template-columns: 1fr;
+            }
+
             .prototype-img {
                 height: 240px;
+            }
+
+            .prototype-grid.landscape-grid .prototype-img {
+                height: auto;
             }
 
             .tag-category {
@@ -713,7 +731,8 @@
 
     <div class="container" id="projects-container">
 
-        <div class="card" data-category="shipped">
+        <div class="card interactive-card" data-category="shipped" data-project="collegecart" id="collegecart-card">
+            <div class="card-accent-line"></div>
             <div class="card-header">
                 <div>
                     <span class="status-label shipped">Shipped</span>
@@ -721,12 +740,13 @@
                     <p class="subtitle">A safe and simple marketplace for CMU students.</p>
                 </div>
                 <a href="https://www.collegecart.org/" target="_blank" class="arrow-link"
-                    data-tooltip="Acess the marketplace!">
+                    data-tooltip="Access the marketplace!">
                     <div class="arrow-icon">↗</div>
                 </a>
             </div>
             <div class="card-image-container">
                 <img src="college-cart.png" alt="CollegeCart Interface" class="project-img">
+                <span class="interactive-badge">✦ Interactive</span>
             </div>
         </div>
 
@@ -890,6 +910,96 @@
             <div style="font-size: 13px; color: var(--text-sub);">Coded with the help of Gemini 3</div>
         </div>
 
+    </div>
+
+    <!-- COLLEGECART DETAIL MODAL -->
+    <div class="modal-overlay" id="collegecart-modal" aria-hidden="true" role="dialog">
+        <div class="modal-card">
+            <button class="modal-close" id="collegecart-close-btn" aria-label="Close modal">&times;</button>
+
+            <div>
+                <span class="status-label shipped">Shipped</span>
+                <h2 style="font-size: 36px; margin: 8px 0 4px 0; font-weight: 800; letter-spacing: -0.5px;">CollegeCart</h2>
+                <div class="project-date" style="font-size: 15px; margin-bottom: 20px;">ScottyLabs · Carnegie Mellon University</div>
+            </div>
+
+            <div class="modal-summary-box">
+                CollegeCart is a campus-exclusive marketplace built with ScottyLabs for Carnegie Mellon University
+                students to safely buy and sell dorm essentials, electronics, textbooks, clothing, and furniture.
+                Designed as a trusted, zero-fee alternative to public marketplaces, it pairs CMU-verified access with
+                direct in-app messaging and simple on-campus handoffs.
+            </div>
+
+            <h3 class="modal-section-title">Tech Stack & Tools</h3>
+            <div class="tag-group">
+                <div class="tag-category">
+                    <span class="tag-category-label">Frontend & UI</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Next.js</span>
+                        <span class="tag-pill">React</span>
+                        <span class="tag-pill">TypeScript</span>
+                        <span class="tag-pill">Tailwind CSS</span>
+                        <span class="tag-pill">Radix UI</span>
+                    </div>
+                </div>
+                <div class="tag-category">
+                    <span class="tag-category-label">Backend & Auth</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Supabase</span>
+                        <span class="tag-pill">Better Auth</span>
+                        <span class="tag-pill">CMU SAML2 SSO</span>
+                        <span class="tag-pill">Tigris Object Storage</span>
+                    </div>
+                </div>
+                <div class="tag-category">
+                    <span class="tag-category-label">Infrastructure</span>
+                    <div class="tag-pills">
+                        <span class="tag-pill">Railway</span>
+                        <span class="tag-pill">Cloudflare</span>
+                        <span class="tag-pill">PostHog</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="modal-section-title">Key Features</h3>
+            <ul class="features-list">
+                <li><strong>CMU-Verified Campus Access:</strong> Open public browsing lets anyone explore listings,
+                    while making offers, saving items to cart, messaging sellers, and posting listings are gated behind
+                    CMU Single Sign-On (SAML2 SSO) to keep transactions student-only.</li>
+                <li><strong>Category Bento Discovery & Global Search:</strong> Organizes student essentials across 7
+                    illustrated categories—Dorm Essentials, Electronics, Books & School, Clothing, Commute, Furniture,
+                    and Free & Fun!—paired with instant search and a live marketplace feed.</li>
+                <li><strong>Rich Listing Pages & Offer Flow:</strong> Dedicated item pages showcase interactive
+                    multi-photo carousels, structured details (category, condition, quantity, listing date), cart
+                    bookmarking, and direct Make Offer and seller chat actions.</li>
+                <li><strong>Zero-Fee On-Campus Handoffs:</strong> Streamlines peer-to-peer buying and selling through
+                    in-app chat and direct campus meetups via Zelle, Venmo, or cash—with no listing or service fees.</li>
+            </ul>
+
+            <h3 class="modal-section-title">Feature Visuals</h3>
+            <div class="prototype-grid landscape-grid">
+                <div class="prototype-card">
+                    <img src="assets/collegecart/home-discovery.png" alt="Homepage & Category Discovery"
+                        class="prototype-img">
+                    <div class="prototype-caption">Homepage & 7-Category Bento Discovery</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/category-browse.png" alt="Category Browsing & Live Listings"
+                        class="prototype-img">
+                    <div class="prototype-caption">Live Category Browsing & Listings Grid</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/item-detail.png" alt="Item Detail Page & Photo Carousel"
+                        class="prototype-img">
+                    <div class="prototype-caption">Item Detail Page & Multi-Photo Carousel</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/how-it-works.png" alt="Campus Buying & Selling Guide"
+                        class="prototype-img">
+                    <div class="prototype-caption">Zero-Fee Campus Buying & Selling Guide</div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- WHICHME DETAIL MODAL -->
@@ -1136,6 +1246,7 @@
             });
         }
 
+        setupModal('collegecart-card', 'collegecart-modal', 'collegecart-close-btn');
         setupModal('whichme-card', 'whichme-modal', 'modal-close-btn');
         setupModal('museo-card', 'museo-modal', 'museo-close-btn');
     </script>
