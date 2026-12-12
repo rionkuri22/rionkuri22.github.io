@@ -608,9 +608,78 @@
         }
 
         .prototype-grid.landscape-grid .prototype-img {
-            height: auto;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
+            height: 225px;
+            object-fit: contain;
+            background: #FFFFFF;
+        }
+
+        /* --- LIGHTBOX STYLES --- */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+            box-sizing: border-box;
+        }
+
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-img {
+            max-width: min(92vw, 1180px);
+            max-height: 82vh;
+            border-radius: 16px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+            object-fit: contain;
+            background: #FFFFFF;
+        }
+
+        .lightbox-caption {
+            margin-top: 16px;
+            color: #F5F5F7;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            max-width: 720px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            transform: scale(1.08);
         }
 
         .prototype-card {
@@ -682,6 +751,7 @@
 
             .prototype-grid.landscape-grid .prototype-img {
                 height: auto;
+                max-height: 280px;
             }
 
             .tag-category {
@@ -926,8 +996,9 @@
             <div class="modal-summary-box">
                 CollegeCart is a campus-exclusive marketplace built with ScottyLabs for Carnegie Mellon University
                 students to safely buy and sell dorm essentials, electronics, textbooks, clothing, and furniture.
-                Designed as a trusted, zero-fee alternative to public marketplaces, it pairs CMU-verified access with
-                direct in-app messaging and simple on-campus handoffs.
+                Protected by CMU Single Sign-On, the authenticated platform unlocks real-time buyer–seller chat,
+                structured campus meetup offers with Google Calendar integration, saved favorites, multi-photo listing
+                creation, and a private Parking Lot for drafts and archived items—with zero listing or service fees.
             </div>
 
             <h3 class="modal-section-title">Tech Stack & Tools</h3>
@@ -943,17 +1014,18 @@
                     </div>
                 </div>
                 <div class="tag-category">
-                    <span class="tag-category-label">Backend & Auth</span>
+                    <span class="tag-category-label">Backend & Real-Time</span>
                     <div class="tag-pills">
-                        <span class="tag-pill">Supabase</span>
+                        <span class="tag-pill">Supabase (PostgreSQL & Realtime)</span>
                         <span class="tag-pill">Better Auth</span>
                         <span class="tag-pill">CMU SAML2 SSO</span>
                         <span class="tag-pill">Tigris Object Storage</span>
                     </div>
                 </div>
                 <div class="tag-category">
-                    <span class="tag-category-label">Infrastructure</span>
+                    <span class="tag-category-label">Integrations & Infra</span>
                     <div class="tag-pills">
+                        <span class="tag-pill">Google Calendar</span>
                         <span class="tag-pill">Railway</span>
                         <span class="tag-pill">Cloudflare</span>
                         <span class="tag-pill">PostHog</span>
@@ -963,40 +1035,64 @@
 
             <h3 class="modal-section-title">Key Features</h3>
             <ul class="features-list">
-                <li><strong>CMU-Verified Campus Access:</strong> Open public browsing lets anyone explore listings,
-                    while making offers, saving items to cart, messaging sellers, and posting listings are gated behind
-                    CMU Single Sign-On (SAML2 SSO) to keep transactions student-only.</li>
-                <li><strong>Category Bento Discovery & Global Search:</strong> Organizes student essentials across 7
-                    illustrated categories—Dorm Essentials, Electronics, Books & School, Clothing, Commute, Furniture,
-                    and Free & Fun!—paired with instant search and a live marketplace feed.</li>
-                <li><strong>Rich Listing Pages & Offer Flow:</strong> Dedicated item pages showcase interactive
-                    multi-photo carousels, structured details (category, condition, quantity, listing date), cart
-                    bookmarking, and direct Make Offer and seller chat actions.</li>
-                <li><strong>Zero-Fee On-Campus Handoffs:</strong> Streamlines peer-to-peer buying and selling through
-                    in-app chat and direct campus meetups via Zelle, Venmo, or cash—with no listing or service fees.</li>
+                <li><strong>Real-Time Chat &amp; Sale Confirmation:</strong> Split-pane messaging with <em>All / Buying / Selling</em>
+                    filters, unread indicators, <em>BOUGHT / SOLD</em> status badges, inline offer request cards, and a
+                    green <em>Sale Confirmed</em> summary with one-click <em>Add Event to Google Calendar</em>.</li>
+                <li><strong>Meetup Scheduling &amp; Offer Negotiation:</strong> Interactive <em>Make Offer</em> modal directly on
+                    each listing page lets buyers propose a campus meetup date, time, building location, and price before
+                    confirming in chat.</li>
+                <li><strong>Multi-Photo Listing Creation &amp; Parking Lot:</strong> Supports up to 10 photos per item with
+                    structured metadata (category, quantity, price, condition), plus a private <em>Parking Lot</em> to
+                    manage unpublished drafts (<em>Publish / Edit / Delete</em>) and archived items (<em>Repost</em>).</li>
+                <li><strong>Seller Dashboard &amp; Favorited Items Cart:</strong> Dedicated views track active <em>Items for
+                    Sale</em> and completed <em>Sold Items</em> (<code>/selling</code>) alongside a personal
+                    <em>Favorited Items</em> cart (<code>/cart</code>) synced with liked listings.</li>
+                <li><strong>CMU-Verified Student Access:</strong> Open public discovery paired with CMU SAML2 SSO
+                    (<code>andrew.cmu.edu</code>) gating all messaging, offers, saved items, selling tools, and account
+                    management for trusted, zero-fee on-campus handoffs.</li>
             </ul>
 
-            <h3 class="modal-section-title">Feature Visuals</h3>
+            <h3 class="modal-section-title">Feature Visuals <span style="font-size: 13px; font-weight: 500; color: var(--text-sub); margin-left: 6px;">(Click any screen to enlarge)</span></h3>
             <div class="prototype-grid landscape-grid">
                 <div class="prototype-card">
-                    <img src="assets/collegecart/home-discovery.png" alt="Homepage & Category Discovery"
+                    <img src="assets/collegecart/01-realtime-chat.png" alt="Real-Time Chat & Sale Confirmation"
                         class="prototype-img">
-                    <div class="prototype-caption">Homepage & 7-Category Bento Discovery</div>
+                    <div class="prototype-caption">Real-Time Chat, Offer Cards &amp; Google Calendar Confirmation</div>
                 </div>
                 <div class="prototype-card">
-                    <img src="assets/collegecart/category-browse.png" alt="Category Browsing & Live Listings"
+                    <img src="assets/collegecart/02-make-offer-modal.png" alt="Make Offer Modal"
                         class="prototype-img">
-                    <div class="prototype-caption">Live Category Browsing & Listings Grid</div>
+                    <div class="prototype-caption">Make Offer Modal — Meetup Scheduling &amp; Price Proposal</div>
                 </div>
                 <div class="prototype-card">
-                    <img src="assets/collegecart/item-detail.png" alt="Item Detail Page & Photo Carousel"
+                    <img src="assets/collegecart/03-item-page-liked.png" alt="Item Page with Liked State & Buyer Actions"
                         class="prototype-img">
-                    <div class="prototype-caption">Item Detail Page & Multi-Photo Carousel</div>
+                    <div class="prototype-caption">Item Page — Liked State, Gallery &amp; Buyer Actions</div>
                 </div>
                 <div class="prototype-card">
-                    <img src="assets/collegecart/how-it-works.png" alt="Campus Buying & Selling Guide"
+                    <img src="assets/collegecart/04-favorited-items.png" alt="Favorited / Liked Items Cart"
                         class="prototype-img">
-                    <div class="prototype-caption">Zero-Fee Campus Buying & Selling Guide</div>
+                    <div class="prototype-caption">Favorited / Liked Items Cart (/cart)</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/05-create-listing-form.png" alt="Create Listing Form"
+                        class="prototype-img">
+                    <div class="prototype-caption">Create Listing Form &amp; Multi-Photo Upload (/post-item)</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/06-seller-dashboard.png" alt="Seller Dashboard — On Sale & Sold"
+                        class="prototype-img">
+                    <div class="prototype-caption">Seller Dashboard — On Sale &amp; Sold Items (/selling)</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/07-parking-lot-drafts.png" alt="Parking Lot — Drafts & Archived"
+                        class="prototype-img">
+                    <div class="prototype-caption">Parking Lot — Private Drafts &amp; Archived (/parking-lot)</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/08-account-settings.png" alt="Manage Account"
+                        class="prototype-img">
+                    <div class="prototype-caption">Manage Account &amp; CMU Profile (/account)</div>
                 </div>
             </div>
         </div>
@@ -1156,6 +1252,13 @@
         </div>
     </div>
 
+    <!-- IMAGE LIGHTBOX -->
+    <div class="lightbox-overlay" id="image-lightbox" aria-hidden="true" role="dialog">
+        <button class="lightbox-close" id="lightbox-close-btn" aria-label="Close image preview">&times;</button>
+        <img src="" alt="" class="lightbox-img" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
     <script>
         // --- Dark Mode Logic ---
         const themeBtn = document.getElementById('theme-btn');
@@ -1202,6 +1305,57 @@
             });
         });
 
+        // --- Image Lightbox Logic ---
+        const lightbox = document.getElementById('image-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxCloseBtn = document.getElementById('lightbox-close-btn');
+
+        function openLightbox(src, alt, caption) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt || caption || '';
+            lightboxCaption.textContent = caption || alt || '';
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLightbox() {
+            if (lightbox.contains(document.activeElement)) {
+                document.activeElement.blur();
+            }
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('.prototype-card').forEach(cardEl => {
+            cardEl.addEventListener('click', () => {
+                const img = cardEl.querySelector('.prototype-img');
+                const caption = cardEl.querySelector('.prototype-caption');
+                if (img) {
+                    openLightbox(img.src, img.alt, caption ? caption.textContent : '');
+                }
+            });
+        });
+
+        if (lightboxCloseBtn) {
+            lightboxCloseBtn.addEventListener('click', closeLightbox);
+        }
+
+        if (lightbox) {
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox && lightbox.classList.contains('active')) {
+                e.stopImmediatePropagation();
+                closeLightbox();
+            }
+        });
+
         // --- Modal Logic ---
         function setupModal(cardId, modalId, closeBtnId) {
             const card = document.getElementById(cardId);
@@ -1217,6 +1371,9 @@
             }
 
             function closeModal() {
+                if (modal.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
                 modal.classList.remove('active');
                 modal.setAttribute('aria-hidden', 'true');
                 document.body.style.overflow = '';
@@ -1240,7 +1397,7 @@
             });
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                if (e.key === 'Escape' && modal.classList.contains('active') && !(lightbox && lightbox.classList.contains('active'))) {
                     closeModal();
                 }
             });
