@@ -535,7 +535,7 @@
         .tag-category {
             display: grid;
             grid-template-columns: 210px 1fr;
-            align-items: center;
+            align-items: start;
             gap: 16px;
         }
 
@@ -546,6 +546,7 @@
             letter-spacing: 0.5px;
             color: var(--text-sub);
             width: 100%;
+            padding-top: 7px;
         }
 
         .tag-pills {
@@ -762,6 +763,7 @@
             .tag-category-label {
                 min-width: 100%;
                 margin-bottom: 2px;
+                padding-top: 0;
             }
         }
     </style>
@@ -994,11 +996,9 @@
             </div>
 
             <div class="modal-summary-box">
-                CollegeCart is a campus-exclusive marketplace built with ScottyLabs for Carnegie Mellon University
-                students to safely buy and sell dorm essentials, electronics, textbooks, clothing, and furniture.
-                Protected by CMU Single Sign-On, the authenticated platform unlocks real-time buyer–seller chat,
-                structured campus meetup offers with Google Calendar integration, saved favorites, multi-photo listing
-                creation, and a private Parking Lot for drafts and archived items—with zero listing or service fees.
+                CollegeCart provides a dedicated marketplace for Carnegie Mellon University students to buy and sell
+                textbooks, furniture, appliances, and more, right on campus. Connect with fellow Tartans to find great
+                deals, save and earn money, and reduce waste — all with <strong>zero listing or service fees</strong>.
             </div>
 
             <h3 class="modal-section-title">Tech Stack & Tools</h3>
@@ -1016,10 +1016,10 @@
                 <div class="tag-category">
                     <span class="tag-category-label">Backend & Real-Time</span>
                     <div class="tag-pills">
-                        <span class="tag-pill">Supabase (PostgreSQL & Realtime)</span>
+                        <span class="tag-pill">Supabase</span>
                         <span class="tag-pill">Better Auth</span>
                         <span class="tag-pill">CMU SAML2 SSO</span>
-                        <span class="tag-pill">Tigris Object Storage</span>
+                        <span class="tag-pill">Tigris</span>
                     </div>
                 </div>
                 <div class="tag-category">
@@ -1035,64 +1035,40 @@
 
             <h3 class="modal-section-title">Key Features</h3>
             <ul class="features-list">
-                <li><strong>Real-Time Chat &amp; Sale Confirmation:</strong> Split-pane messaging with <em>All / Buying / Selling</em>
-                    filters, unread indicators, <em>BOUGHT / SOLD</em> status badges, inline offer request cards, and a
-                    green <em>Sale Confirmed</em> summary with one-click <em>Add Event to Google Calendar</em>.</li>
-                <li><strong>Meetup Scheduling &amp; Offer Negotiation:</strong> Interactive <em>Make Offer</em> modal directly on
-                    each listing page lets buyers propose a campus meetup date, time, building location, and price before
-                    confirming in chat.</li>
-                <li><strong>Multi-Photo Listing Creation &amp; Parking Lot:</strong> Supports up to 10 photos per item with
-                    structured metadata (category, quantity, price, condition), plus a private <em>Parking Lot</em> to
-                    manage unpublished drafts (<em>Publish / Edit / Delete</em>) and archived items (<em>Repost</em>).</li>
-                <li><strong>Seller Dashboard &amp; Favorited Items Cart:</strong> Dedicated views track active <em>Items for
-                    Sale</em> and completed <em>Sold Items</em> (<code>/selling</code>) alongside a personal
-                    <em>Favorited Items</em> cart (<code>/cart</code>) synced with liked listings.</li>
-                <li><strong>CMU-Verified Student Access:</strong> Open public discovery paired with CMU SAML2 SSO
-                    (<code>andrew.cmu.edu</code>) gating all messaging, offers, saved items, selling tools, and account
-                    management for trusted, zero-fee on-campus handoffs.</li>
+                <li><strong>Secure Authentication:</strong> Powered by Better Auth and CMU SAML2 Single Sign-On
+                    (<code>andrew.cmu.edu</code>), verifying every buyer and seller so transactions stay exclusive to
+                    trusted Carnegie Mellon students.</li>
+                <li><strong>Listing Creation:</strong> Intuitive listing flow supporting up to 10 photos per item,
+                    structured product details (category, quantity, price, condition, description), and private draft
+                    saving in the Parking Lot before publishing.</li>
+                <li><strong>Chat &amp; Sale Confirmation:</strong> Real-time split-pane messaging with <em>All / Buying /
+                    Selling</em> filters, unread badges, inline meetup offer cards, and a <em>Sale Confirmed</em>
+                    summary with one-click <em>Add Event to Google Calendar</em>.</li>
+                <li><strong>Favorited Items:</strong> One-click bookmarking lets students save items they are interested
+                    in to a dedicated <em>Favorited Items</em> cart so they can easily compare and revisit listings.</li>
             </ul>
 
             <h3 class="modal-section-title">Feature Visuals <span style="font-size: 13px; font-weight: 500; color: var(--text-sub); margin-left: 6px;">(Click any screen to enlarge)</span></h3>
             <div class="prototype-grid landscape-grid">
                 <div class="prototype-card">
+                    <img src="assets/collegecart/how-it-works.png" alt="How It Works — Zero-Fee Campus Buying & Selling"
+                        class="prototype-img">
+                    <div class="prototype-caption">How It Works — Zero-Fee Campus Buying &amp; Selling</div>
+                </div>
+                <div class="prototype-card">
+                    <img src="assets/collegecart/05-create-listing-form.png" alt="Listing Creation & Multi-Photo Upload"
+                        class="prototype-img">
+                    <div class="prototype-caption">Listing Creation &amp; Multi-Photo Upload</div>
+                </div>
+                <div class="prototype-card">
                     <img src="assets/collegecart/01-realtime-chat.png" alt="Real-Time Chat & Sale Confirmation"
                         class="prototype-img">
-                    <div class="prototype-caption">Real-Time Chat, Offer Cards &amp; Google Calendar Confirmation</div>
+                    <div class="prototype-caption">Chat &amp; Sale Confirmation</div>
                 </div>
                 <div class="prototype-card">
-                    <img src="assets/collegecart/02-make-offer-modal.png" alt="Make Offer Modal"
+                    <img src="assets/collegecart/04-favorited-items.png" alt="Favorited Items Cart"
                         class="prototype-img">
-                    <div class="prototype-caption">Make Offer Modal — Meetup Scheduling &amp; Price Proposal</div>
-                </div>
-                <div class="prototype-card">
-                    <img src="assets/collegecart/03-item-page-liked.png" alt="Item Page with Liked State & Buyer Actions"
-                        class="prototype-img">
-                    <div class="prototype-caption">Item Page — Liked State, Gallery &amp; Buyer Actions</div>
-                </div>
-                <div class="prototype-card">
-                    <img src="assets/collegecart/04-favorited-items.png" alt="Favorited / Liked Items Cart"
-                        class="prototype-img">
-                    <div class="prototype-caption">Favorited / Liked Items Cart (/cart)</div>
-                </div>
-                <div class="prototype-card">
-                    <img src="assets/collegecart/05-create-listing-form.png" alt="Create Listing Form"
-                        class="prototype-img">
-                    <div class="prototype-caption">Create Listing Form &amp; Multi-Photo Upload (/post-item)</div>
-                </div>
-                <div class="prototype-card">
-                    <img src="assets/collegecart/06-seller-dashboard.png" alt="Seller Dashboard — On Sale & Sold"
-                        class="prototype-img">
-                    <div class="prototype-caption">Seller Dashboard — On Sale &amp; Sold Items (/selling)</div>
-                </div>
-                <div class="prototype-card">
-                    <img src="assets/collegecart/07-parking-lot-drafts.png" alt="Parking Lot — Drafts & Archived"
-                        class="prototype-img">
-                    <div class="prototype-caption">Parking Lot — Private Drafts &amp; Archived (/parking-lot)</div>
-                </div>
-                <div class="prototype-card">
-                    <img src="assets/collegecart/08-account-settings.png" alt="Manage Account"
-                        class="prototype-img">
-                    <div class="prototype-caption">Manage Account &amp; CMU Profile (/account)</div>
+                    <div class="prototype-caption">Favorited Items</div>
                 </div>
             </div>
         </div>
